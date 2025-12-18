@@ -1,4 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit';
+import { setupListeners } from '@reduxjs/toolkit/query';
+import { api } from '../services/api'; // Импортируем RTK Query API
 
 // Начальное состояние
 const initialState = {
@@ -75,13 +77,19 @@ const feedbacksReducer = (state = initialState.feedbacks, action) => {
   }
 };
 
-// Создаём store
+// Создаём store с RTK Query middleware
 const store = configureStore({
   reducer: {
     auth: authReducer,
     users: usersReducer,
-    feedbacks: feedbacksReducer
-  }
+    feedbacks: feedbacksReducer,
+    [api.reducerPath]: api.reducer, // Добавляем редьюсер RTK Query
+  },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(api.middleware), // Добавляем middleware RTK Query
 });
+
+// Настраиваем listeners для refetchOnFocus/refetchOnReconnect
+setupListeners(store.dispatch);
 
 export default store;
