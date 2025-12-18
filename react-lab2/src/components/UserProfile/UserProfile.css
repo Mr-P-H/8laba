@@ -1,0 +1,268 @@
+/* UserProfile.css - Стили для профиля пользователя в шапке */
+
+.user-profile-container {
+  position: relative;
+  z-index: 1000;
+}
+
+.user-profile-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 15px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+body.dark .user-profile-trigger {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.user-profile-trigger:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+body.dark .user-profile-trigger:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.user-avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3498db, #2ecc71);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropdown-arrow {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.7);
+  transition: transform 0.3s ease;
+  margin-left: 5px;
+}
+
+.dropdown-arrow.open {
+  transform: rotate(180deg);
+}
+
+/* Выпадающее меню */
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 280px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  animation: dropdownAppear 0.2s ease;
+  z-index: 1001;
+}
+
+body.dark .user-dropdown {
+  background-color: #2c3e50;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes dropdownAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-header {
+  padding: 20px;
+  background: linear-gradient(135deg, #3498db, #2ecc71);
+  color: white;
+}
+
+.dropdown-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 20px;
+  margin-bottom: 15px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.dropdown-user-info h4 {
+  margin: 0 0 5px 0;
+  font-size: 18px;
+  color: white;
+}
+
+.user-email {
+  margin: 0 0 10px 0;
+  font-size: 13px;
+  opacity: 0.9;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.user-role {
+  margin: 0;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.role-badge.admin {
+  background-color: #f39c12;
+  color: #fff;
+}
+
+.role-badge.user {
+  background-color: #95a5a6;
+  color: #fff;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background-color: #eee;
+  margin: 0;
+}
+
+body.dark .dropdown-divider {
+  background-color: #444;
+}
+
+.dropdown-menu {
+  padding: 10px 0;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 20px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  color: #333;
+  font-size: 14px;
+}
+
+body.dark .dropdown-item {
+  color: #ecf0f1;
+}
+
+.dropdown-item:hover {
+  background-color: #f8f9fa;
+}
+
+body.dark .dropdown-item:hover {
+  background-color: #34495e;
+}
+
+.item-icon {
+  font-size: 18px;
+  width: 24px;
+  text-align: center;
+}
+
+.logout-item {
+  color: #e74c3c;
+}
+
+body.dark .logout-item {
+  color: #e74c3c;
+}
+
+.logout-item:hover {
+  background-color: #ffeaea;
+}
+
+body.dark .logout-item:hover {
+  background-color: #4a1f1f;
+}
+
+.dropdown-footer {
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 12px;
+  color: #95a5a6;
+  border-top: 1px solid #eee;
+}
+
+body.dark .dropdown-footer {
+  color: #bdc3c7;
+  border-top-color: #444;
+}
+
+/* Оверлей для закрытия */
+.dropdown-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  background-color: transparent;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .user-name {
+    display: none;
+  }
+  
+  .user-profile-trigger {
+    padding: 8px;
+  }
+  
+  .user-dropdown {
+    width: 250px;
+    right: -20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-dropdown {
+    position: fixed;
+    top: 70px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+  }
+}

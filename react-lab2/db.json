@@ -1,0 +1,58 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "email": "admin@test.com",
+      "password": "admin123",
+      "name": "Администратор",
+      "role": "admin",
+      "avatar": "https://i.pravatar.cc/150?img=1",
+      "bio": "Системный администратор"
+    },
+    {
+      "id": "2",
+      "email": "user@test.com",
+      "password": "user123",
+      "name": "Обычный пользователь",
+      "role": "user",
+      "avatar": "https://i.pravatar.cc/150?img=2",
+      "bio": "Тестовый пользователь"
+    }
+  ],
+  "feedbacks": [
+    {
+      "id": "1",
+      "userId": 1,
+      "userName": "Администратор",
+      "rating": 5,
+      "text": "Отличная работа!",
+      "date": "2024-01-15T10:30:00Z",
+      "status": "published"
+    },
+    {
+      "id": "2",
+      "userId": 2,
+      "userName": "Обычный пользователь",
+      "rating": 4,
+      "text": "Хорошо, но есть что улучшить",
+      "date": "2024-01-16T14:20:00Z",
+      "status": "published"
+    }
+  ],
+  "posts": [
+    {
+      "id": "1",
+      "title": "Первая запись",
+      "body": "Содержание первой записи",
+      "userId": 1,
+      "date": "2024-01-17T09:00:00Z"
+    },
+    {
+      "id": 1766072301912,
+      "title": "ывы",
+      "body": "ыывывы",
+      "userId": 1,
+      "date": "2025-12-18T15:38:21.912Z"
+    }
+  ]
+}

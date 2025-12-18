@@ -1,0 +1,536 @@
+/* Feedback.css - Стили для формы обратной связи и списка отзывов */
+
+.feedback-form-container {
+  max-width: 800px;
+  margin: 0 auto 40px;
+}
+
+.feedback-header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+body.dark .feedback-header {
+  border-bottom-color: #34495e;
+}
+
+.feedback-header h2 {
+  color: #2c3e50;
+  margin: 0 0 10px 0;
+  font-size: 28px;
+}
+
+.feedback-header p {
+  color: #7f8c8d;
+  margin: 0;
+  font-size: 16px;
+}
+
+body.dark .feedback-header h2 {
+  color: #ecf0f1;
+}
+
+body.dark .feedback-header p {
+  color: #bdc3c7;
+}
+
+/* Форма обратной связи */
+.feedback-form {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e0e0e0;
+}
+
+body.dark .feedback-form {
+  background-color: #2c3e50;
+  border-color: #34495e;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Строки формы */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Рейтинг */
+.rating-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 10px;
+}
+
+.rating-stars {
+  display: flex;
+  gap: 5px;
+}
+
+.star-label {
+  cursor: pointer;
+}
+
+.star-input {
+  display: none;
+}
+
+.star {
+  font-size: 32px;
+  color: #ddd;
+  transition: color 0.3s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.star.filled {
+  color: #f1c40f;
+}
+
+.star:hover {
+  color: #f39c12;
+  transform: scale(1.1);
+}
+
+.rating-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+body.dark .rating-text {
+  color: #ecf0f1;
+}
+
+.current-rating {
+  color: #f1c40f;
+  font-size: 24px;
+}
+
+/* Текстовое поле */
+.form-textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 120px;
+  transition: all 0.3s ease;
+  background-color: #fff;
+  color: #333;
+}
+
+body.dark .form-textarea {
+  background-color: #34495e;
+  color: #ecf0f1;
+  border-color: #444;
+}
+
+.form-textarea:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+.form-textarea.error {
+  border-color: #e74c3c;
+}
+
+.textarea-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.char-count {
+  color: #95a5a6;
+}
+
+/* Список отзывов */
+.feedback-list-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.feedback-list-header {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+body.dark .feedback-list-header {
+  border-bottom-color: #34495e;
+}
+
+.feedback-list-header h2 {
+  color: #2c3e50;
+  margin: 0 0 15px 0;
+  font-size: 24px;
+}
+
+body.dark .feedback-list-header h2 {
+  color: #ecf0f1;
+}
+
+.feedback-stats {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  font-size: 14px;
+  color: #7f8c8d;
+}
+
+body.dark .stat-item {
+  color: #bdc3c7;
+}
+
+.stat-item strong {
+  color: #3498db;
+  font-size: 16px;
+}
+
+/* Элемент отзыва */
+.feedback-item {
+  background-color: #fff;
+  padding: 25px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e0e0e0;
+  transition: all 0.3s ease;
+}
+
+body.dark .feedback-item {
+  background-color: #2c3e50;
+  border-color: #34495e;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.feedback-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.feedback-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3498db, #2ecc71);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.user-details {
+  flex: 1;
+}
+
+.user-name {
+  margin: 0 0 5px 0;
+  color: #2c3e50;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+body.dark .user-name {
+  color: #ecf0f1;
+}
+
+.feedback-date {
+  font-size: 13px;
+  color: #95a5a6;
+}
+
+.feedback-rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stars {
+  font-size: 20px;
+  color: #f1c40f;
+  letter-spacing: 2px;
+}
+
+.rating-number {
+  font-size: 14px;
+  font-weight: 600;
+  color: #7f8c8d;
+}
+
+/* Контент отзыва */
+.feedback-content {
+  margin-bottom: 20px;
+}
+
+.feedback-message {
+  color: #333;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 15px 0;
+  white-space: pre-line;
+}
+
+body.dark .feedback-message {
+  color: #ecf0f1;
+}
+
+.contact-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background-color: #e3f2fd;
+  border-radius: 20px;
+  font-size: 13px;
+  color: #1976d2;
+}
+
+body.dark .contact-info {
+  background-color: #1a252f;
+  color: #64b5f6;
+}
+
+.contact-icon {
+  font-size: 16px;
+}
+
+/* Футер отзыва */
+.feedback-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+body.dark .feedback-footer {
+  border-top-color: #444;
+}
+
+.feedback-actions {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.like-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background-color: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 20px;
+  color: #7f8c8d;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+body.dark .like-btn {
+  background-color: #34495e;
+  border-color: #444;
+  color: #bdc3c7;
+}
+
+.like-btn:hover:not(:disabled) {
+  background-color: #e3f2fd;
+  color: #3498db;
+  border-color: #bbdefb;
+}
+
+body.dark .like-btn:hover:not(:disabled) {
+  background-color: #1a252f;
+  color: #64b5f6;
+  border-color: #3498db;
+}
+
+.like-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.like-btn.liked {
+  background-color: #e3f2fd;
+  color: #3498db;
+  border-color: #bbdefb;
+}
+
+body.dark .like-btn.liked {
+  background-color: #1a252f;
+  color: #64b5f6;
+  border-color: #3498db;
+}
+
+.like-icon {
+  font-size: 18px;
+}
+
+.delete-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background-color: #fde8e8;
+  border: 1px solid #fed7d7;
+  border-radius: 20px;
+  color: #c53030;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+body.dark .delete-btn {
+  background-color: #4a1f1f;
+  border-color: #742a2a;
+  color: #fed7d7;
+}
+
+.delete-btn:hover {
+  background-color: #fbd5d5;
+  color: #9b2c2c;
+}
+
+body.dark .delete-btn:hover {
+  background-color: #3a1717;
+  color: #feb2b2;
+}
+
+.delete-icon {
+  font-size: 16px;
+}
+
+.edited-badge {
+  font-size: 12px;
+  color: #95a5a6;
+  font-style: italic;
+}
+
+/* Состояние пустого списка */
+.feedback-list-empty {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  border: 2px dashed #e0e0e0;
+}
+
+body.dark .feedback-list-empty {
+  background-color: #34495e;
+  border-color: #444;
+}
+
+.empty-icon {
+  font-size: 60px;
+  margin-bottom: 20px;
+  opacity: 0.5;
+}
+
+.feedback-list-empty h3 {
+  color: #2c3e50;
+  margin: 0 0 10px 0;
+  font-size: 20px;
+}
+
+body.dark .feedback-list-empty h3 {
+  color: #ecf0f1;
+}
+
+.feedback-list-empty p {
+  color: #7f8c8d;
+  margin: 0;
+  font-size: 16px;
+}
+
+body.dark .feedback-list-empty p {
+  color: #bdc3c7;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .feedback-form {
+    padding: 20px;
+  }
+  
+  .feedback-item {
+    padding: 20px;
+  }
+  
+  .feedback-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .feedback-rating {
+    align-self: flex-start;
+  }
+  
+  .feedback-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  
+  .feedback-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .feedback-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .like-btn, .delete-btn {
+    justify-content: center;
+  }
+}

@@ -1,0 +1,502 @@
+/* Menu.css - Стили для навигационного меню с темами и роутером */
+
+.menu {
+  background-color: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+  transition: all 0.3s ease;
+}
+
+/* Темная тема */
+body.dark .menu {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Шапка меню */
+.menu-header {
+  margin-bottom: 25px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid #f0f0f0;
+  transition: border-color 0.3s ease;
+}
+
+body.dark .menu-header {
+  border-bottom-color: #34495e;
+}
+
+.menu-header h2 {
+  color: #2c3e50;
+  margin: 0 0 8px 0;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+body.dark .menu-header h2 {
+  color: #ecf0f1;
+}
+
+.menu-header p {
+  color: #7f8c8d;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+body.dark .menu-header p {
+  color: #bdc3c7;
+}
+
+/* Навигационные ссылки (для React Router) */
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+/* Стили для ссылок Router */
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 10px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid transparent;
+  background-color: #f8f9fa;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+body.dark .nav-link {
+  background-color: #34495e;
+}
+
+.nav-link:hover {
+  transform: translateX(8px);
+  background-color: #e3f2fd;
+  border-color: #bbdefb;
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.15);
+}
+
+body.dark .nav-link:hover {
+  background-color: #1a252f;
+  border-color: #3498db;
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+}
+
+/* Активная ссылка (текущая страница) */
+.nav-link.active {
+  background-color: #e3f2fd;
+  border-color: #2196f3;
+  box-shadow: 0 4px 15px rgba(33, 150, 243, 0.25);
+  font-weight: 600;
+}
+
+body.dark .nav-link.active {
+  background-color: #1a252f;
+  border-color: #3498db;
+  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+}
+
+/* Иконка в ссылке */
+.nav-icon {
+  font-size: 26px;
+  margin-right: 18px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  border-radius: 10px;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+body.dark .nav-icon {
+  background-color: #2c3e50;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.nav-link:hover .nav-icon {
+  transform: scale(1.1);
+  background-color: #2196f3;
+  color: white;
+}
+
+.nav-link.active .nav-icon {
+  background-color: #2196f3;
+  color: white;
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+}
+
+body.dark .nav-link.active .nav-icon {
+  background-color: #3498db;
+}
+
+/* Текст ссылки */
+.nav-text {
+  flex: 1;
+}
+
+.nav-text h3 {
+  margin: 0 0 6px 0;
+  font-size: 16px;
+  color: #2c3e50;
+  transition: color 0.3s ease;
+}
+
+body.dark .nav-text h3 {
+  color: #ecf0f1;
+}
+
+.nav-link:hover .nav-text h3 {
+  color: #2196f3;
+}
+
+body.dark .nav-link:hover .nav-text h3 {
+  color: #3498db;
+}
+
+.nav-link.active .nav-text h3 {
+  color: #1976d2;
+}
+
+body.dark .nav-link.active .nav-text h3 {
+  color: #2980b9;
+}
+
+.nav-text p {
+  margin: 0;
+  font-size: 13px;
+  color: #7f8c8d;
+  line-height: 1.4;
+}
+
+body.dark .nav-text p {
+  color: #bdc3c7;
+}
+
+/* Индикатор активной ссылки */
+.nav-indicator {
+  margin-left: 15px;
+  color: #2196f3;
+  font-weight: bold;
+  font-size: 22px;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+}
+
+.nav-link.active .nav-indicator {
+  opacity: 1;
+  transform: translateX(0);
+  animation: bounce 0.5s ease;
+}
+
+body.dark .nav-indicator {
+  color: #3498db;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+
+/* Подвал меню (информация о текущем пути) */
+.menu-footer {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+  transition: border-color 0.3s ease;
+}
+
+body.dark .menu-footer {
+  border-top-color: #34495e;
+}
+
+.current-route {
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+body.dark .current-route {
+  background-color: #34495e;
+}
+
+.current-route p {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+body.dark .current-route p {
+  color: #bdc3c7;
+}
+
+.current-route code {
+  display: inline-block;
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: 'Consolas', 'Monaco', monospace;
+  margin-top: 5px;
+  word-break: break-all;
+}
+
+body.dark .current-route code {
+  background-color: #1a252f;
+  color: #3498db;
+}
+
+.route-desc {
+  font-size: 13px !important;
+  color: #2196f3 !important;
+  font-style: italic;
+  margin-top: 8px !important;
+  padding-top: 8px;
+  border-top: 1px dashed #ddd;
+}
+
+body.dark .route-desc {
+  color: #3498db !important;
+  border-top-color: #444;
+}
+
+/* Анимация для новых элементов */
+.nav-link {
+  animation: slideIn 0.3s ease forwards;
+  opacity: 0;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Порядок анимации для каждой ссылки */
+.nav-link:nth-child(1) { animation-delay: 0.1s; }
+.nav-link:nth-child(2) { animation-delay: 0.2s; }
+.nav-link:nth-child(3) { animation-delay: 0.3s; }
+.nav-link:nth-child(4) { animation-delay: 0.4s; }
+.nav-link:nth-child(5) { animation-delay: 0.5s; }
+.nav-link:nth-child(6) { animation-delay: 0.6s; }
+
+/* Стиль для переключателя темы в меню (если нужно) */
+.theme-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  margin-top: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid #e0e0e0;
+}
+
+body.dark .theme-switcher {
+  background-color: #34495e;
+  border-color: #444;
+}
+
+.theme-switcher:hover {
+  background-color: #e3f2fd;
+  border-color: #2196f3;
+}
+
+body.dark .theme-switcher:hover {
+  background-color: #1a252f;
+  border-color: #3498db;
+}
+
+.theme-switcher-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+body.dark .theme-switcher-label {
+  color: #ecf0f1;
+}
+
+.theme-switcher-icon {
+  font-size: 20px;
+}
+
+.theme-switcher-toggle {
+  width: 50px;
+  height: 26px;
+  background-color: #ccc;
+  border-radius: 13px;
+  position: relative;
+  transition: background-color 0.3s ease;
+}
+
+body.dark .theme-switcher-toggle {
+  background-color: #555;
+}
+
+.theme-switcher-toggle::after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background-color: white;
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+body.dark .theme-switcher-toggle::after {
+  transform: translateX(24px);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .menu {
+    position: static;
+    margin-bottom: 20px;
+    padding: 20px;
+  }
+  
+  .nav-link {
+    padding: 14px 16px;
+  }
+  
+  .nav-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 22px;
+  }
+  
+  .menu-header h2 {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .menu {
+    padding: 15px;
+  }
+  
+  .nav-link {
+    padding: 12px 14px;
+  }
+  
+  .nav-text h3 {
+    font-size: 15px;
+  }
+  
+  .nav-text p {
+    font-size: 12px;
+  }
+  
+  .nav-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+    margin-right: 12px;
+  }
+}
+
+/* Эффект пульсации для новых уведомлений */
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(33, 150, 243, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(33, 150, 243, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(33, 150, 243, 0); }
+}
+
+.new-notification {
+  animation: pulse 2s infinite;
+}
+
+/* Подсветка для выбранного элемента */
+.nav-link.selected {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  border-color: #64b5f6;
+}
+
+body.dark .nav-link.selected {
+  background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+  border-color: #3498db;
+}
+
+/* Badge для количества (например, непрочитанных сообщений) */
+.nav-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: #f44336;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 10px;
+  min-width: 20px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Прогресс-бар для завершенности (если нужно) */
+.lab-progress {
+  margin-top: 10px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #7f8c8d;
+  margin-bottom: 5px;
+}
+
+body.dark .progress-label {
+  color: #bdc3c7;
+}
+
+.progress-bar {
+  height: 6px;
+  background-color: #e0e0e0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+body.dark .progress-bar {
+  background-color: #34495e;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4caf50, #8bc34a);
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
